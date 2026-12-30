@@ -1,0 +1,24 @@
+;------------------------------------------------------------------------------
+; Bank-switch macros  3/9/87
+;------------------------------------------------------------------------------
+
+
+	MACRO	jp_bank arg1,arg2
+	ld	hl,arg1		; Address of routine to jump to
+	ld	b,arg2		; Bank which it resides in
+	jp	bjp
+	ENDM
+
+
+	MACRO	call_bank arg1,arg2
+	ld	hl,arg1		; Address of routine to jump to
+	ld	b,arg2		; Bank which it resides in
+	ld	c,CURBNK
+	call	bcall
+	ENDM
+
+
+	MACRO	dspev_bank 
+	ld	c,CURBNK
+	call	dspev
+	ENDM
